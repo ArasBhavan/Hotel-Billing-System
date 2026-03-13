@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARASBHAVAN - Restaurant POS Billing</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="shop-name">  </h1>
+      <p class="tagline">A R A S B H A V A N <BR></BR> Restaurant Billing System</p>
+      <button type="button" class="dark-mode-toggle" id="dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark / light mode">
+        <span class="icon-sun">☀</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="menu-section">
+      <div class="search-wrap">
+        <input type="text" class="search-input" id="search-input" placeholder="Search food items..." autocomplete="off">
+      </div>
+      <div class="menu-tabs">
+        <button type="button" class="tab-btn active" data-tab="breakfast">Breakfast</button>
+        <button type="button" class="tab-btn" data-tab="lunch">Lunch</button>
+        <button type="button" class="tab-btn" data-tab="dinner">Dinner</button>
+        <button type="button" class="tab-btn" data-tab="drinks">Drinks</button>
+      </div>
+      <div id="breakfast" class="tab-content active">
+        <div class="menu-grid" id="menu-grid-breakfast"></div>
+      </div>
+      <div id="lunch" class="tab-content">
+        <div class="menu-grid" id="menu-grid-lunch"></div>
+      </div>
+      <div id="dinner" class="tab-content">
+        <div class="menu-grid" id="menu-grid-dinner"></div>
+      </div>
+      <div id="drinks" class="tab-content">
+        <div class="menu-grid" id="menu-grid-drinks"></div>
+      </div>
+      <p class="no-results-msg" id="no-results-msg" style="display: none;">No items match your search.</p>
+    </section>
+
+    <aside class="bill-section">
+      <div class="bill-card">
+        <h2 class="bill-title">Billing Panel</h2>
+
+        <div class="customer-fields">
+          <label class="field-label">Customer Name</label>
+          <input type="text" class="field-input" id="customer-name" placeholder="Name">
+          <label class="field-label">Mobile Number</label>
+          <input type="tel" class="field-input" id="customer-mobile" placeholder="10-digit mobile">
+          <label class="field-label">Table Number</label>
+          <select class="field-input" id="table-number">
+            <option value="">Select table</option>
+          </select>
+        </div>
+
+        <div class="cart-wrap">
+          <div class="cart-items" id="cart-items">
+            <p class="empty-cart-msg" id="empty-cart-msg">Cart is empty. Click on items to add.</p>
+          </div>
+        </div>
+
+        <div class="bill-summary" id="bill-summary" style="display: none;">
+          <div class="summary-row">
+            <span>Sub Total</span>
+            <span id="sub-total">₹0</span>
+          </div>
+          <div class="summary-row summary-option">
+            <label class="checkbox-label">
+              <input type="checkbox" id="service-charge-cb">
+              <span>Service Charge (2%)</span>
+            </label>
+            <span id="service-amount">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>GST (5%)</span>
+            <span id="gst-amount">₹0</span>
+          </div>
+          <div class="summary-row discount-row">
+            <label class="field-label-inline">Discount %</label>
+            <input type="number" class="discount-input" id="discount-percent" min="0" max="100" value="0" placeholder="0">
+            <span id="discount-amount">₹0</span>
+          </div>
+          <div class="summary-row grand-total-row">
+            <span>Grand Total</span>
+            <span id="grand-total">₹0</span>
+          </div>
+        </div>
+
+        <div class="payment-method-wrap">
+          <label class="field-label">Payment Method</label>
+          <div class="payment-options">
+            <label class="payment-option"><input type="radio" name="payment" value="Cash" checked> Cash</label>
+            <label class="payment-option"><input type="radio" name="payment" value="Card"> Card</label>
+            <label class="payment-option"><input type="radio" name="payment" value="UPI"> UPI</label>
+          </div>
+        </div>
+
+        <div class="bill-actions">
+          <button type="button" class="btn btn-clear" id="clear-cart" disabled>Clear Cart</button>
+          <button type="button" class="btn btn-print" id="submit-print" disabled>Submit & Print Bill</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" aria-live="polite">Item Added</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
